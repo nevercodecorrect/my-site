@@ -4,7 +4,7 @@ export const SITE: Site = {
   website: "https://www.mengw.net/",
   author: "Meng Wang",
   profile: "https://www.mengw.net/",
-  desc: "Meng Wang is a Ph.D. student working on system and firmware security.",
+  desc: "Meng Wang is a Ph.D. researcher at CISPA working on program analysis, system and firmware security, and trustworthy AI-assisted software.",
   title: "Meng Wang",
   ogImage: "og.png",
   lightAndDarkMode: true,
@@ -41,8 +41,8 @@ export const SOCIALS: SocialObjects = [
   },
   {
     name: "Mail",
-    href: "mailto:first.last@gmail.com",
-    linkTitle: `Send an email to first.last@cispa.de`,
+    href: "mailto:meng.wang@cispa.de",
+    linkTitle: "Email meng.wang@cispa.de",
     active: false,
   },
 ];

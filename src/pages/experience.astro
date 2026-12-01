@@ -9,28 +9,28 @@ const dateRange = (s: string) => s.replace(/\s*-\s*/g, " – ");
 
 const workItems = [
   {
+    role: "Research Assistant",
+    organization: "CISPA Helmholtz Center for Information Security",
+    location: "Saarbrücken",
+    period: "Sep 2023 - Present",
+  },
+  {
     role: "Security Engineer",
     organization: "AWS Proactive Security",
     location: "New York",
     period: "Sep 2022 - Sep 2023",
-    description:
-      "Developed automated web vulnerability scanning to assess AWS-owned websites.",
   },
   {
     role: "Research Assistant",
     organization: "University of Virginia",
     location: "Charlottesville",
     period: "Sep 2019 - May 2022",
-    description:
-      "Conducted research in web security and compiler optimization.",
   },
   {
     role: "Research Assistant",
     organization: "Nanyang Technological University",
     location: "Singapore",
     period: "Dec 2018 - Mar 2019",
-    description:
-      "Conducted research in device-free sensing and wireless networks.",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ const educationItems = [
     degree: "Ph.D. in Computer Science",
     institution: "CISPA Helmholtz Center for Information Security",
     location: "Saarbrücken",
-    period: "2023 - now",
+    period: "2023 - Present",
   },
   {
     degree: "M.S. in Computer Science",
@@ -58,7 +58,7 @@ const educationItems = [
 const serviceItems = [
   {
     role: "Program Committee",
-    venues: ["AsiaCCS 2027", "USENIX Security 2027"],
+    venues: ["USENIX Security 2027", "ACM AsiaCCS 2027", "ACM WWW 2027"],
   },
 ] as const;
 ---
@@ -73,7 +73,7 @@ const serviceItems = [
     </section>
 
     <section class="content-section" aria-labelledby="service-heading">
-      <h2 id="service-heading" class="section-title">Services</h2>
+      <h2 id="service-heading" class="section-title">Professional Service</h2>
       <div class="entry-list">
         {
           serviceItems.map(item => (
@@ -104,7 +104,6 @@ const serviceItems = [
                 </p>
                 <p class="entry-meta">{dateRange(item.period)}</p>
               </div>
-              <p class="entry-desc">{item.description}</p>
             </article>
           ))
         }

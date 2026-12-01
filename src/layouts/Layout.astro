@@ -74,6 +74,7 @@ const structuredData = {
       // `is:inline` keeps this verbatim in <head> so esbuild can't rewrite it
       // into a rest-param array push (which silently breaks gtag.js).
       function gtag() {
+        // eslint-disable-next-line prefer-rest-params
         dataLayer.push(arguments);
       }
       gtag("js", new Date());

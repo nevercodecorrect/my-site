@@ -4,7 +4,21 @@ import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
 import Layout from "@layouts/Layout.astro";
 
-const publications = [
+interface PaperLink {
+  label: string;
+  href: string;
+}
+
+interface Publication {
+  venue: string;
+  title: string;
+  href: string;
+  conference: string;
+  authors: string[];
+  links: PaperLink[];
+}
+
+const publications: Publication[] = [
   {
     venue: "OSDI '26",
     title: "μUSB: Practical and Safe USB Driver Reuse for Arm TrustZone",
@@ -21,12 +35,18 @@ const publications = [
       "Xiaosong Zhang",
       "Liwei Guo",
     ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://www.usenix.org/system/files/osdi26-final1505.pdf",
+      },
+    ],
   },
   {
     venue: "CCS '26",
     title:
       "PyFEX: Uncovering Evasive Python-based Threats via Resilient and Exhaustive Path Exploration",
-    href: "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
+    href: "https://group.cispa.io/abbasi/papers/pyfex.pdf",
     conference: "ACM SIGSAC Conference on Computer and Communications Security",
     authors: [
       "Meng Wang",
@@ -37,12 +57,18 @@ const publications = [
       "Jianqiang Wang",
       "Ali Abbasi",
     ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://group.cispa.io/abbasi/papers/pyfex.pdf",
+      },
+    ],
   },
   {
     venue: "NDSS '26",
     title:
       "Anota: Identifying Business Logic Vulnerabilities via Annotation-Based Sanitization",
-    href: "https://www.ndss-symposium.org/ndss-paper/anota-identifying-business-logic-vulnerabilities-via-annotation-based-sanitization/",
+    href: "https://www.ndss-symposium.org/wp-content/uploads/2026-f938-paper.pdf",
     conference: "Network and Distributed System Security Symposium",
     authors: [
       "Meng Wang",
@@ -53,12 +79,18 @@ const publications = [
       "Thorsten Holz",
       "Ali Abbasi",
     ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://www.ndss-symposium.org/wp-content/uploads/2026-f938-paper.pdf",
+      },
+    ],
   },
   {
     venue: "SP '26",
     title:
       "SmuFuzz: Enable Deep System Management Mode Fuzzing in Fully Featured UEFI Runtime Environment",
-    href: "https://sp2026.ieee-security.org/",
+    href: "https://doi.org/10.60882/cispa.32772030",
     conference: "IEEE Symposium on Security and Privacy",
     authors: [
       "Jianqiang Wang",
@@ -67,6 +99,12 @@ const publications = [
       "Qinying Wang",
       "Ali Abbasi",
       "Thorsten Holz",
+    ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://doi.org/10.60882/cispa.32772030",
+      },
     ],
   },
   {
@@ -84,6 +122,12 @@ const publications = [
       "Ali Abbasi",
       "Thorsten Holz",
     ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://www.ndss-symposium.org/wp-content/uploads/2025-526-paper.pdf",
+      },
+    ],
   },
   {
     venue: "NDSS '25",
@@ -99,6 +143,12 @@ const publications = [
       "Ali Abbasi",
       "Thorsten Holz",
     ],
+    links: [
+      {
+        label: "PDF",
+        href: "https://www.ndss-symposium.org/wp-content/uploads/2025-330-paper.pdf",
+      },
+    ],
   },
   {
     venue: "CCS '21",
@@ -106,6 +156,12 @@ const publications = [
     href: "https://dl.acm.org/doi/pdf/10.1145/3460120.3484577",
     conference: "ACM SIGSAC Conference on Computer and Communications Security",
     authors: ["Meng Wang", "Chijung Jung", "Ali Ahad", "Yonghwi Kwon"],
+    links: [
+      {
+        label: "PDF",
+        href: "https://dl.acm.org/doi/pdf/10.1145/3460120.3484577",
+      },
+    ],
   },
 ];
 ---
@@ -115,7 +171,7 @@ const publications = [
   <Breadcrumbs />
   <main id="main-content">
     <section class="page-hero">
-      <p class="eyebrow">Selected work</p>
+      <p class="eyebrow">Peer-reviewed work</p>
       <h1>Publications</h1>
     </section>
 
@@ -129,18 +185,14 @@ const publications = [
                 <span class="pub-conf">{publication.conference}</span>
               </div>
               <div class="pub-body">
-                {publication.href ? (
-                  <a
-                    class="pub-title"
-                    href={publication.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {publication.title}
-                  </a>
-                ) : (
-                  <span class="pub-title">{publication.title}</span>
-                )}
+                <a
+                  class="pub-title"
+                  href={publication.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {publication.title}
+                </a>
                 <p class="pub-authors">
                   {publication.authors.map((author, index) => (
                     <>
@@ -153,6 +205,20 @@ const publications = [
                     </>
                   ))}
                 </p>
+                {publication.links.length > 0 && (
+                  <div class="pub-links">
+                    {publication.links.map(link => (
+                      <a
+                        class="pub-link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))
@@ -202,5 +268,13 @@ const publications = [
 
   .author-self {
     @apply font-semibold text-skin-base;
+  }
+
+  .pub-links {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+
+  .pub-link {
+    @apply rounded border border-skin-line px-2 py-0.5 text-xs font-medium text-skin-base/80 transition-colors hover:border-skin-accent hover:text-skin-accent;
   }
 </style>

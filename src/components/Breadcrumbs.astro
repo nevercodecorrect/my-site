@@ -7,7 +7,6 @@ const currentUrlPath = Astro.url.pathname.replace(/\/+$/, "");
 const breadcrumbList = currentUrlPath.split("/").slice(1);
 
 const labelMap: Record<string, string> = {
-  about: "About",
   archives: "Archives",
   cv: "CV",
   experience: "Experience",

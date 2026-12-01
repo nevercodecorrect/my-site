@@ -19,17 +19,23 @@ export interface Props {
 
 const { activeNav } = Astro.props;
 
-const navItems = [
+interface NavItem {
+  href: string;
+  label: string;
+  key: Props["activeNav"];
+  external?: boolean;
+}
+
+const navItems: NavItem[] = [
   { href: "/", label: "Home", key: "home" },
   { href: "/publications/", label: "Publications", key: "publications" },
   { href: "/experience/", label: "Experience", key: "experience" },
   { href: "/teach/", label: "Teaching", key: "teaching" },
-  { href: "/cv/", label: "CV", key: "cv" },
+  { href: "/Meng_Wang_CV.pdf", label: "CV", key: "cv", external: true },
   ...(SITE.showWriting
-    ? ([{ href: "/posts/", label: "Writing", key: "posts" }] as const)
+    ? [{ href: "/posts/", label: "Writing", key: "posts" as const }]
     : []),
-  { href: "/about/", label: "About", key: "about" },
-] as const;
+];
 ---
 
 <header>
@@ -71,6 +77,8 @@ const navItems = [
                   href={item.href}
                   class={activeNav === item.key ? "active" : ""}
                   aria-current={activeNav === item.key ? "page" : undefined}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
                 >
                   {item.label}
                 </a>
