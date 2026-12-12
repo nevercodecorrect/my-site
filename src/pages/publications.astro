@@ -12,13 +12,31 @@ interface PaperLink {
 interface Publication {
   venue: string;
   title: string;
-  href: string;
+  href?: string;
   conference: string;
   authors: string[];
   links: PaperLink[];
 }
 
 const publications: Publication[] = [
+  {
+    venue: "AsiaCCS '27",
+    title:
+      "SoK: Physical Side-Channel Applications in Embedded Firmware Security",
+    // Temporary: conference homepage until the paper PDF/DOI is available.
+    href: "https://asiaccs2027.cityu.edu.mo/index.html",
+    conference: "ACM Asia Conference on Computer and Communications Security",
+    authors: [
+      "Pouya Narimani",
+      "Meng Wang",
+      "Ulysse Planta",
+      "Jianqiang Wang",
+      "Pansilu Pitigalaarachchi",
+      "Moritz Schloegel",
+      "Ali Abbasi",
+    ],
+    links: [],
+  },
   {
     venue: "OSDI '26",
     title: "μUSB: Practical and Safe USB Driver Reuse for Arm TrustZone",
@@ -185,14 +203,18 @@ const publications: Publication[] = [
                 <span class="pub-conf">{publication.conference}</span>
               </div>
               <div class="pub-body">
-                <a
-                  class="pub-title"
-                  href={publication.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {publication.title}
-                </a>
+                {publication.href ? (
+                  <a
+                    class="pub-title"
+                    href={publication.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {publication.title}
+                  </a>
+                ) : (
+                  <span class="pub-title">{publication.title}</span>
+                )}
                 <p class="pub-authors">
                   {publication.authors.map((author, index) => (
                     <>
